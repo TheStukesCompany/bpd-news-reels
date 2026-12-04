@@ -1,0 +1,8 @@
+reels/
+01_*.mp4
+02_*.mp4
+03_*.mp4
+04_*.mp4
+__pycache__/
+*.pyc
+.DS_Store

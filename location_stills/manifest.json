@@ -1,0 +1,101 @@
+[
+  {
+    "filename": "accra_1.jpg",
+    "city": "Accra",
+    "region": "Africa",
+    "license": "CC0",
+    "width": 6036,
+    "height": 4020,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Independence_arch_at_sunset_1.jpg"
+  },
+  {
+    "filename": "atlanta_1.jpg",
+    "city": "Atlanta",
+    "region": "Black America",
+    "license": "CC0",
+    "width": 4272,
+    "height": 1870,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlanta_Skyline_from_Mableton.jpg"
+  },
+  {
+    "filename": "atlanta_2.jpg",
+    "city": "Atlanta",
+    "region": "Black America",
+    "license": "CC0",
+    "width": 15117,
+    "height": 8503,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlanta_aerial_skyline,_2026.jpg"
+  },
+  {
+    "filename": "new_york_1.jpg",
+    "city": "New York",
+    "region": "Black America",
+    "license": "Public domain",
+    "width": 5378,
+    "height": 3675,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_City_skyline_at_dusk.jpg"
+  },
+  {
+    "filename": "kingston_1.jpg",
+    "city": "Port of Spain",
+    "region": "The Caribbean",
+    "license": "CC0",
+    "width": 3840,
+    "height": 2558,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:POS_SKYLINE_2024_BEAUTIFUL_EVAN-P_2024_10-8.jpg"
+  },
+  {
+    "filename": "kingston_2.jpg",
+    "city": "Port of Spain",
+    "region": "The Caribbean",
+    "license": "Public domain",
+    "width": 1440,
+    "height": 835,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Spain_night_skyline_2008.jpg"
+  },
+  {
+    "filename": "salvador_1.jpg",
+    "city": "Salvador",
+    "region": "Brazil & South America",
+    "license": "Public domain",
+    "width": 5402,
+    "height": 3300,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MARCIO_FILHO_ELEVADOR_LACERDA_SALVADOR_BAHIA_(39270029680).jpg"
+  },
+  {
+    "filename": "paris_1.jpg",
+    "city": "Paris",
+    "region": "Black Europe",
+    "license": "CC0",
+    "width": 6000,
+    "height": 4000,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset_skyline_(Unsplash).jpg"
+  },
+  {
+    "filename": "paris_2.jpg",
+    "city": "Paris",
+    "region": "Black Europe",
+    "license": "CC0",
+    "width": 3000,
+    "height": 4000,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iconic_Paris_Skyline.jpg"
+  },
+  {
+    "filename": "tokyo_1.jpg",
+    "city": "Tokyo",
+    "region": "Asia & Global",
+    "license": "CC0",
+    "width": 2000,
+    "height": 3008,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_modern_gate_of_an_old_city_(4531144927).jpg"
+  },
+  {
+    "filename": "tokyo_2.jpg",
+    "city": "Tokyo",
+    "region": "Asia & Global",
+    "license": "CC0",
+    "width": 3072,
+    "height": 4097,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ameya-Yokocho_shopping_street_entrance_on_the_Ueno_Station_side_at_night_-_Ueno,_Taito_Ward,_Tokyo,_Japan_(2022-02-22_19.05.14_by_DLKR).jpg"
+  }
+]

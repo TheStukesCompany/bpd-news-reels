@@ -1,0 +1,47 @@
+name: Publish Black People Daily News Reel
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --upgrade pip pillow
+
+      - name: Render and publish 4-story News Reel
+        env:
+          META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 publish_news_reel.py --publish --host github-release
+
+      - name: Save posted reel history and last audio track
+        run: |
+          git config user.name "BPD Reel Bot"
+          git config user.email "bot@blackpeopledaily.com"
+          git add reel_history.json last_audio_track.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update reel_history and last_audio_track"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

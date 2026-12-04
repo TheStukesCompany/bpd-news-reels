@@ -2,8 +2,12 @@ name: Publish Black People Daily News Reel
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "35 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: publish-news-reel
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,7 +15,7 @@ permissions:
 jobs:
   publish-reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -33,7 +37,7 @@ jobs:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 publish_news_reel.py --publish --host github-release
+          python3 publish_news_reel.py --publish --host github-release --publish-on-the-hour
 
       - name: Save posted reel history and last audio track
         run: |

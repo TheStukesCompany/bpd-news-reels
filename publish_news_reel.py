@@ -554,7 +554,20 @@ def upload_to_github_release(file_path: Path, repo: str, tag: str = "latest-reel
     return f"https://github.com/{repo}/releases/download/{tag}/{file_path.name}"
 
 
-def publish_reel_to_instagram(video_url: str, cover_url: str, caption: str) -> str:
+def seconds_until_top_of_hour(now: dt.datetime) -> float:
+    """Return seconds until next :00 when minute >= 30; return 0 if run started late."""
+    if now.minute < 30:
+        return 0.0
+    target = (now + dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+    return max(0.0, (target - now).total_seconds())
+
+
+def publish_reel_to_instagram(
+    video_url: str,
+    cover_url: str,
+    caption: str,
+    publish_on_the_hour: bool = False,
+) -> str:
     token = os.environ.get("META_IG_ACCESS_TOKEN", "").strip()
     if not token:
         token = subprocess.check_output(
@@ -598,6 +611,16 @@ def publish_reel_to_instagram(video_url: str, cover_url: str, caption: str) -> s
         if status == "ERROR":
             raise RuntimeError(f"Meta Reels processing failed for container {creation_id}: {info}")
 
+    if publish_on_the_hour:
+        now = dt.datetime.now(dt.timezone.utc)
+        wait_s = seconds_until_top_of_hour(now)
+        if wait_s > 0:
+            target = (now + dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+            print(f"Waiting {int(wait_s)}s to publish exactly at {target.isoformat()}", file=sys.stderr)
+            time.sleep(wait_s)
+        else:
+            print("Run started late; publishing immediately.", file=sys.stderr)
+
     pub_req = urllib.request.Request(
         f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media_publish",
         method="POST",
@@ -623,14 +646,26 @@ def main():
         default="auto",
         help="Where to host temporary MP4/Cover URLs for Instagram Graph API ingest",
     )
+    parser.add_argument(
+        "--publish-on-the-hour",
+        action="store_true",
+        help="After Meta finishes processing, wait until the next top of the hour before media_publish",
+    )
     args = parser.parse_args()
+
+    try:
+        stories = fetch_four_stories()
+    except RuntimeError:
+        print(json.dumps({"ok": True, "published": False, "skipped": "not enough fresh stories"}))
+        return
+    if len(stories) < 4:
+        print(json.dumps({"ok": True, "published": False, "skipped": "not enough fresh stories"}))
+        return
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     rng = random.Random(args.seed)
     rng.shuffle(manifest)
     stills = [prepare_still(item) for item in manifest[:5]]
-
-    stories = fetch_four_stories()
     REELS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     out_mp4 = REELS_DIR / f"bpd_news_reel_{stamp}.mp4"
@@ -659,7 +694,12 @@ def main():
         else:
             video_url = upload_to_drive(out_mp4)
             cover_url = upload_to_drive(out_cover)
-        ig_media_id = publish_reel_to_instagram(video_url, cover_url, caption)
+        ig_media_id = publish_reel_to_instagram(
+            video_url,
+            cover_url,
+            caption,
+            publish_on_the_hour=args.publish_on_the_hour,
+        )
         save_history(stories, ig_media_id)
 
     print(

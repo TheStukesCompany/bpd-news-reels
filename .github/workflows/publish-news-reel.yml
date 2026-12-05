@@ -1,8 +1,6 @@
 name: Publish Black People Daily News Reel
 
 on:
-  schedule:
-    - cron: "35 * * * *"
   workflow_dispatch:
 
 concurrency:

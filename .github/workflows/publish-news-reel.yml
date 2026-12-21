@@ -37,6 +37,21 @@ jobs:
         run: |
           python3 publish_news_reel.py --publish --host github-release --publish-on-the-hour
 
+      - name: Publish same News Reel to TikTok (if configured)
+        env:
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_PRIVACY_LEVEL: ${{ secrets.TIKTOK_PRIVACY_LEVEL }}
+        run: |
+          LATEST_MP4=$(ls -t out/*.mp4 2>/dev/null | head -n 1 || true)
+          if [ -n "$LATEST_MP4" ]; then
+            python3 publish_tiktok.py --mp4 "$LATEST_MP4"
+          else
+            echo "No MP4 found in out/; skipping TikTok."
+          fi
+
       - name: Save posted reel history and last audio track
         run: |
           git config user.name "BPD Reel Bot"

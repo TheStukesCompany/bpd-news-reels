@@ -290,6 +290,7 @@ def build_reel_caption(stories: list[dict]) -> str:
         lines.append(f"{idx}. {strip_em_dashes(s['title'])} ({strip_em_dashes(s['publisherName'])}, {reg})")
     lines.extend([
         "",
+        "Get these stories in your inbox free: blackpeopledaily.substack.com (link in bio).",
         "Read all seven regions and listen to the Daily Audio Briefing free at blackpeopledaily.com.",
         "",
         "#BlackPeopleDaily #GlobalBlackNews #AfricanDiaspora #BlackJournalism",

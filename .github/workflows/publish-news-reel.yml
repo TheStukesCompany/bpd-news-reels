@@ -52,11 +52,25 @@ jobs:
             echo "No MP4 found in out/; skipping TikTok."
           fi
 
+      - name: Send twice-daily Video Reel to WhatsApp Admin (8 AM & 8 PM ET)
+        env:
+          WHATSAPP_ACCESS_TOKEN: ${{ secrets.WHATSAPP_ACCESS_TOKEN }}
+          WHATSAPP_ADMIN_PHONE: ${{ secrets.WHATSAPP_ADMIN_PHONE }}
+          WHATSAPP_PHONE_NUMBER_ID: "1482498638285338"
+        run: |
+          LATEST_MP4=$(ls -t out/*.mp4 2>/dev/null | head -n 1 || true)
+          if [ -n "$LATEST_MP4" ]; then
+            python3 send_whatsapp_video.py --mp4 "$LATEST_MP4"
+          else
+            echo "No MP4 found in out/; skipping WhatsApp video."
+          fi
+
       - name: Save posted reel history and last audio track
         run: |
           git config user.name "BPD Reel Bot"
           git config user.email "bot@blackpeopledaily.com"
-          git add reel_history.json last_audio_track.txt
+          touch last_wa_video_slot.txt
+          git add reel_history.json last_audio_track.txt last_wa_video_slot.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore: update reel_history and last_audio_track"
             git pull --rebase origin main || true

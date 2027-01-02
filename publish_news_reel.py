@@ -551,8 +551,17 @@ def upload_to_github_release(file_path: Path, repo: str, tag: str = "latest-reel
                 "Temporary hosting for Instagram Reels publishing",
             ]
         )
-    subprocess.check_call([gh_bin, "release", "upload", tag, str(file_path), "--repo", repo, "--clobber"])
-    return f"https://github.com/{repo}/releases/download/{tag}/{file_path.name}"
+    # Copy to a fixed rolling filename so the latest-reel release always has
+    # only 2 assets and never hits GitHub's 1,000-asset-per-release limit.
+    rolling_name = (
+        "bpd_news_reel_latest.mp4"
+        if file_path.suffix.lower() == ".mp4"
+        else f"bpd_news_reel_cover_latest{file_path.suffix.lower()}"
+    )
+    rolling_path = file_path.with_name(rolling_name)
+    shutil.copy2(file_path, rolling_path)
+    subprocess.check_call([gh_bin, "release", "upload", tag, str(rolling_path), "--repo", repo, "--clobber"])
+    return f"https://github.com/{repo}/releases/download/{tag}/{rolling_name}"
 
 
 def seconds_until_top_of_hour(now: dt.datetime) -> float:

@@ -45,11 +45,11 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_PRIVACY_LEVEL: ${{ secrets.TIKTOK_PRIVACY_LEVEL }}
         run: |
-          LATEST_MP4=$(ls -t out/*.mp4 2>/dev/null | head -n 1 || true)
+          LATEST_MP4=$(ls -t reels/*.mp4 2>/dev/null | head -n 1 || true)
           if [ -n "$LATEST_MP4" ]; then
             python3 publish_tiktok.py --mp4 "$LATEST_MP4"
           else
-            echo "No MP4 found in out/; skipping TikTok."
+            echo "No MP4 found in reels/; skipping TikTok."
           fi
 
       - name: Send twice-daily Video Reel to WhatsApp Admin (8 AM & 8 PM ET)
@@ -58,11 +58,11 @@ jobs:
           WHATSAPP_ADMIN_PHONE: ${{ secrets.WHATSAPP_ADMIN_PHONE }}
           WHATSAPP_PHONE_NUMBER_ID: "1482498638285338"
         run: |
-          LATEST_MP4=$(ls -t out/*.mp4 2>/dev/null | head -n 1 || true)
+          LATEST_MP4=$(ls -t reels/*.mp4 2>/dev/null | head -n 1 || true)
           if [ -n "$LATEST_MP4" ]; then
             python3 send_whatsapp_video.py --mp4 "$LATEST_MP4"
           else
-            echo "No MP4 found in out/; skipping WhatsApp video."
+            echo "No MP4 found in reels/; skipping WhatsApp video."
           fi
 
       - name: Save posted reel history and last audio track
